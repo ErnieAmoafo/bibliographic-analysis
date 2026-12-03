@@ -11,6 +11,8 @@ from src.clean_data import normalize_place, normalize_publisher, parse_year_008
         ("Legon [Ghana", "Legon"),
         ("Kumasi, Ghana", "Kumasi"),
         ("Ghana", "Ghana (Unspecified City)"),
+        ("[S.l.]", "Unknown (s.l.)"),
+        ("Aboso, Ghana", "Aboso"),
         (None, None),
     ],
 )

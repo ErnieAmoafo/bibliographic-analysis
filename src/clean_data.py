@@ -32,11 +32,15 @@ def normalize_place(raw_place: str | None) -> str | None:
     cleaned = re.sub(r"[\[\]?.,:;]+", "", raw_place).strip()
     if not cleaned:
         return None
+    if re.fullmatch(r"s\s*l", cleaned, re.IGNORECASE):
+        return "Unknown (s.l.)"
     for pattern, canonical in CITY_PATTERNS:
         if pattern.search(cleaned):
             return canonical
     if cleaned.lower() == "ghana":
         return "Ghana (Unspecified City)"
+    # Strip trailing 'Ghana' from smaller towns (e.g., 'Aboso Ghana' -> 'Aboso')
+    cleaned = re.sub(r"\s+ghana$", "", cleaned, flags=re.IGNORECASE).strip()
     return cleaned
 
 
